@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management CRUD - Advanced</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Advanced User Management System</h1>
+        
+        <!-- Dashboard Section -->
+        <div class="section">
+            <h2>📊 Dashboard</h2>
+            <div id="dashboardStats" class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalUsers">0</div>
+                    <div class="stat-label">Total Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="adminCount">0</div>
+                    <div class="stat-label">Admins</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="userCount">0</div>
+                    <div class="stat-label">Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="filesCount">0</div>
+                    <div class="stat-label">With Files</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="avgAge">--</div>
+                    <div class="stat-label">Avg Age</div>
+                </div>
+            </div>
+            <button class="btn btn-secondary" onclick="loadDashboard()">Refresh Stats</button>
+        </div>
+
+        <!-- Search & Filter Section -->
+        <div class="section">
+            <h2>🔍 Search & Filter</h2>
+            <div class="filter-row">
+                <input type="text" id="searchInput" placeholder="Search by name or email..." class="filter-input">
+                <select id="roleFilter" class="filter-input">
+                    <option value="">All Roles</option>
+                    <option value="user">User</option>
+                    <option value="admin">Admin</option>
+                </select>
+                <select id="sortBy" class="filter-input">
+                    <option value="createdAt">Created Date (Newest)</option>
+                    <option value="name">Name (A-Z)</option>
+                    <option value="email">Email</option>
+                    <option value="age">Age</option>
+                </select>
+                <button class="btn btn-secondary" onclick="applyFilters()">Search</button>
+                <button class="btn btn-secondary" onclick="exportCSV()">📥 Export CSV</button>
+            </div>
+        </div>
+
+        <!-- Create User Section -->
+        <div class="section">
+            <h2>➕ Create New User</h2>
+            <form id="userForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" required placeholder="Enter full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" required placeholder="Enter email">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone:</label>
+                        <input type="text" id="phone" placeholder="Enter phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Age:</label>
+                        <input type="number" id="age" placeholder="Enter age" min="0" max="150">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="role">Role:</label>
+                        <select id="role">
+                            <option value="user">User</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="file">Upload File:</label>
+                        <input type="file" id="file" accept=".pdf,.doc,.docx,.txt,.jpg,.png">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Create User</button>
+            </form>
+            <div id="createMessage" class="message"></div>
+        </div>
+
+        <!-- Users List Section -->
+        <div class="section">
+            <h2>👥 Users List</h2>
+            <div class="pagination-controls">
+                <button class="btn btn-secondary" onclick="previousPage()">← Previous</button>
+                <span id="pageInfo">Page 1 of 1</span>
+                <button class="btn btn-secondary" onclick="nextPage()">Next →</button>
+                <select id="pageSize" class="page-size-select" onchange="changePageSize()">
+                    <option value="5">5 per page</option>
+                    <option value="10" selected>10 per page</option>
+                    <option value="20">20 per page</option>
+                    <option value="50">50 per page</option>
+                </select>
+            </div>
+            <div id="usersList" class="users-grid"></div>
+        </div>
+
+        <!-- Update User Section -->
+        <div class="section">
+            <h2>✏️ Update User</h2>
+            <form id="updateForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="updateId">User ID:</label>
+                        <input type="text" id="updateId" required placeholder="Enter user ID">
+                    </div>
+                    <div class="form-group">
+                        <label for="updateName">Name:</label>
+                        <input type="text" id="updateName" placeholder="Leave blank to keep current">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="updateEmail">Email:</label>
+                        <input type="email" id="updateEmail" placeholder="Leave blank to keep current">
+                    </div>
+                    <div class="form-group">
+                        <label for="updatePhone">Phone:</label>
+                        <input type="text" id="updatePhone" placeholder="Leave blank to keep current">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="updateAge">Age:</label>
+                        <input type="number" id="updateAge" placeholder="Leave blank to keep current" min="0" max="150">
+                    </div>
+                    <div class="form-group">
+                        <label for="updateRole">Role:</label>
+                        <select id="updateRole">
+                            <option value="">Keep Current</option>
+                            <option value="user">User</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="updateFile">Upload New File:</label>
+                        <input type="file" id="updateFile" accept=".pdf,.doc,.docx,.txt,.jpg,.png">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-warning">Update User</button>
+            </form>
+            <div id="updateMessage" class="message"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
